@@ -398,12 +398,17 @@ async function challengeSolve(body, env) {
 // { handler(body, env) -> Response }                  runs at the edge, no proof
 // { action }  -> proof verified at the edge, then OPS[action] runs in the DO
 
+async function checkHealth(body, env) {
+  return json({ok: true})
+}
+
 const ROUTES = {
   "/challenge/get": { handler: challengeGet },
   "/challenge/solve": { handler: challengeSolve },
   "/lease/create": { action: "lease/create" },
   "/lease/renew": { action: "lease/renew" },
   "/lease/check": { action: "lease/check" },
+  "/health": { handler: checkHealth },
 };
 
 export default {
